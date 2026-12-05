@@ -1,0 +1,97 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #1f2933;
+  background: #f5f7fa;
+  line-height: 1.5;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: #ffffff;
+  border-bottom: 1px solid #e4e7eb;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.message {
+  min-height: 1.5rem;
+  color: #52606d;
+}
+
+.badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.badge-wait {
+  background: #e4e7eb;
+  color: #52606d;
+}
+.badge-ok {
+  background: #d9f2e4;
+  color: #0e6b3a;
+}
+.badge-bad {
+  background: #fde2e2;
+  color: #a12626;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  background: #ffffff;
+  border: 1px solid #e4e7eb;
+  border-radius: 10px;
+}
+
+.card h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.description {
+  flex: 1;
+  margin: 0 0 0.75rem;
+  color: #52606d;
+  font-size: 0.9rem;
+}
+
+.price {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.stock {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: #0e6b3a;
+}
+.stock-out {
+  color: #a12626;
+}
