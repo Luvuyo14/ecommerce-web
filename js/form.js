@@ -60,16 +60,19 @@ export function focusFirstError(form) {
   form.querySelector('[aria-invalid="true"]')?.focus();
 }
 
-// Replaces the form with a success message and a Continue button.
-// "href" must already be a safe address (our own page).
-export function showSuccess({ form, title, text, href }) {
+// Replaces the form with a success message and a button.
+// "href" must already be a safe address (one of our own pages).
+export function showSuccess({ form, title, text, href, linkText = 'Continue' }) {
   const heading = document.getElementById('success-title');
   heading.textContent = title;
   document.getElementById('success-text').textContent = text;
-  document.getElementById('success-link').href = href;
+
+  const link = document.getElementById('success-link');
+  link.href = href;
+  link.textContent = linkText;
 
   form.hidden = true;
-  for (const id of ['page-title', 'switch-page']) {
+  for (const id of ['page-title', 'switch-page', 'flash']) {
     const element = document.getElementById(id);
     if (element) element.hidden = true;
   }

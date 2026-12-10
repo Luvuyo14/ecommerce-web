@@ -2,6 +2,8 @@ import { login, safeNext } from './auth.js';
 import { getUser } from './session.js';
 import { showApiStatus } from './status.js';
 import { renderNav } from './nav.js';
+import { takeFlash } from './flash.js';
+import { addPasswordToggles } from './password-toggle.js';
 import { emailProblem, loginPasswordProblem } from './validate.js';
 import {
   withSlowNotice,
@@ -17,9 +19,16 @@ const next = safeNext(new URLSearchParams(window.location.search).get('next'));
 const form = document.getElementById('login-form');
 const emailField = document.getElementById('email');
 const passwordField = document.getElementById('password');
+const flashBox = document.getElementById('flash');
 const note = document.getElementById('form-note');
 const errorBox = document.getElementById('form-error');
 const submitButton = form.querySelector('button[type="submit"]');
+
+// The eye button that shows and hides the password
+addPasswordToggles(form);
+
+// Take the one-time message left by the signup page (it is forgotten after this).
+const flash = takeFlash();
 
 // Already logged in? Say so, instead of showing the form again.
 const current = getUser();
@@ -30,6 +39,12 @@ if (current) {
     text: `You are logged in as ${current.email}.`,
     href: next,
   });
+} else if (flash) {
+  // Just signed up: show the message, fill in the email and go to the password.
+  flashBox.textContent = flash.message;
+  flashBox.hidden = false;
+  if (flash.email) emailField.value = flash.email;
+  (flash.email ? passwordField : emailField).focus();
 }
 
 // As soon as the visitor starts typing, the red messages go away.
@@ -64,6 +79,7 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault(); // do not reload the page
   clearFieldErrors(form);
   errorBox.textContent = '';
+  flashBox.hidden = true;
 
   const email = emailField.value.trim();
   const password = passwordField.value;
@@ -83,7 +99,7 @@ form.addEventListener('submit', async (event) => {
 
   try {
     const user = await withSlowNotice(note, () => login(email, password));
-    renderNav(); // the header now shows the email and Log out
+    renderNav(); // the header now shows the email and the red Log out button
     showSuccess({
       form,
       title: 'You have successfully logged in',

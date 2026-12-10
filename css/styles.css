@@ -392,3 +392,68 @@ button.small {
 .success h2:focus {
   outline: none;
 }
+
+/* ---------- red Log out button, eye icon, notice (F2 changes) ---------- */
+
+:root {
+  --danger: #c62828; /* the red of the Log out button */
+  --danger-dark: #a31f1f;
+}
+
+button.logout {
+  color: #ffffff;
+  background: var(--danger);
+  border-color: var(--cream); /* a cream edge, so the red stands out on the brown header */
+}
+button.logout:hover:not(:disabled) {
+  background: var(--danger-dark);
+}
+
+/* The password field and its eye button */
+.password-wrap {
+  position: relative;
+  display: flex;
+}
+
+.password-wrap input {
+  flex: 1;
+  min-width: 0;
+  padding-right: 2.75rem; /* room for the eye */
+}
+
+button.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  transform: translateY(-50%);
+  color: var(--brown);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+}
+button.password-toggle:hover:not(:disabled) {
+  background: rgba(59, 36, 24, 0.1);
+}
+
+/* Some browsers (Edge) add their own eye. We use ours, so hide theirs. */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+/* The message shown on the login page after signing up */
+.notice {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--blue);
+  border-radius: 10px;
+}

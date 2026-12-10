@@ -1,7 +1,8 @@
-import { createAccount, login, safeNext } from './auth.js';
+import { createAccount, safeNext } from './auth.js';
 import { getUser } from './session.js';
 import { showApiStatus } from './status.js';
-import { renderNav } from './nav.js';
+import { setFlash } from './flash.js';
+import { addPasswordToggles } from './password-toggle.js';
 import { emailProblem, newPasswordProblem, confirmProblem } from './validate.js';
 import {
   withSlowNotice,
@@ -22,6 +23,9 @@ const confirmField = document.getElementById('confirm');
 const note = document.getElementById('form-note');
 const errorBox = document.getElementById('form-error');
 const submitButton = form.querySelector('button[type="submit"]');
+
+// The eye buttons that show and hide the passwords
+addPasswordToggles(form);
 
 // Already logged in? Say so, instead of showing the form.
 const current = getUser();
@@ -83,7 +87,6 @@ form.addEventListener('submit', async (event) => {
 
   setBusy(submitButton, true, 'Creating your account...');
 
-  // Step 1: create the account
   try {
     await withSlowNotice(note, () => createAccount(email, password));
   } catch (error) {
@@ -92,20 +95,24 @@ form.addEventListener('submit', async (event) => {
     return;
   }
 
-  // Step 2: log in, so the visitor does not have to type it all again
-  try {
-    const user = await login(email, password);
-    renderNav(); // the header now shows the email and Log out
-    showSuccess({
-      form,
-      title: 'Your account has been created',
-      text: `Welcome, ${user.email}! You are now logged in.`,
-      href: next,
-    });
-  } catch (error) {
-    errorBox.textContent = `Your account was created, but logging in failed: ${error.message} Try the Log in page.`;
-    setBusy(submitButton, false);
-  }
+  // The account exists. Leave a one-time message (and the email) for the login page.
+  setFlash('You have successfully signed up. Please log in with your new account.', email);
+
+  // Keep the "come back to where you were" page, if there is one
+  const loginUrl = next === 'index.html' ? 'login.html' : `login.html?next=${encodeURIComponent(next)}`;
+
+  showSuccess({
+    form,
+    title: 'You have successfully signed up',
+    text: 'Taking you to the log in page...',
+    href: loginUrl,
+    linkText: 'Go to log in now',
+  });
+
+  // After 3 seconds, go to the login page by ourselves
+  setTimeout(() => {
+    window.location.href = loginUrl;
+  }, 3000);
 });
 
 showApiStatus();
