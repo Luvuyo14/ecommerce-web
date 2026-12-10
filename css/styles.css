@@ -1,72 +1,18 @@
-* {
-  box-sizing: border-box;
-}
+/* ---------- colours: change them here and the whole site follows ---------- */
 
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: #1f2933;
-  background: #f5f7fa;
-  line-height: 1.5;
-}
+:root {
+  --brown: #3b2418;
+  --cream: #f2ebda; /* if you meant #F2EB8D or #F2E8DA, change this one line */
+  --blue: #bec5ff; /* baby blue: buttons and a few small accents only */
+  --blue-dark: #a3acf5; /* a slightly deeper baby blue for hovering over buttons */
 
-.site-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 1.5rem;
-  background: #ffffff;
-  border-bottom: 1px solid #e4e7eb;
-}
+  --surface: #fbf8f0; /* cards and fields: a lighter tint of the cream */
+  --line: rgba(59, 36, 24, 0.18); /* soft brown borders */
+  --line-strong: rgba(59, 36, 24, 0.45);
+  --muted: rgba(59, 36, 24, 0.72); /* softer brown for secondary text */
 
-.site-header h1 {
-  margin: 0;
-  font-size: 1.4rem;
-}
-
-main {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 1.5rem;
-}
-
-.message {
-  min-height: 1.5rem;
-  color: #52606d;
-}
-
-.badge {
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-.badge-wait {
-  background: #e4e7eb;
-  color: #52606d;
-}
-.badge-ok {
-  background: #d9f2e4;
-  color: #0e6b3a;
-}
-.badge-bad {
-  background: #fde2e2;
-  color: #a12626;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1rem;
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  padding: 1rem;
-  background: #ffffff;
-  border: 1px solid #e4e7eb;
-  border-radius: 10px;
+  --error: #a12626; /* red is only for errors */
+  --error-bg: #fbe9e7;
 }
 
 * {
@@ -76,45 +22,24 @@ main {
 body {
   margin: 0;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: #1f2933;
-  background: #f5f7fa;
+  color: var(--brown);
+  background: var(--cream);
   line-height: 1.5;
+}
+
+/* The "hidden" attribute must win over rules like display:flex */
+[hidden] {
+  display: none !important;
 }
 
 a {
-  color: #2457c5;
+  color: var(--brown);
+  text-underline-offset: 3px;
 }
 
-/* ---------- header ---------- */
-
-.site-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 1.5rem;
-  background: #ffffff;
-  border-bottom: 1px solid #e4e7eb;
-}
-
-.site-header h1 {
-  margin: 0;
-  font-size: 1.4rem;
-}
-
-.home-link {
-  color: inherit;
-  text-decoration: none;
-}
-
-main {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 1.5rem;
-}
-
-.message {
-  min-height: 1.5rem;
-  color: #52606d;
+:focus-visible {
+  outline: 3px solid var(--brown);
+  outline-offset: 2px;
 }
 
 .visually-hidden {
@@ -127,7 +52,72 @@ main {
   white-space: nowrap;
 }
 
-/* ---------- badge ---------- */
+/* ---------- header ---------- */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  color: var(--cream);
+  background: var(--brown);
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.site-header :focus-visible {
+  outline-color: var(--blue);
+}
+
+.home-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.header-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav-link {
+  font-weight: 600;
+  color: var(--cream);
+  text-decoration: none;
+}
+.nav-link:hover {
+  text-decoration: underline;
+}
+
+.nav-link-primary {
+  padding: 0.35rem 0.8rem;
+  color: var(--brown);
+  background: var(--blue);
+  border-radius: 8px;
+}
+.nav-link-primary:hover {
+  background: var(--blue-dark);
+  text-decoration: none;
+}
+
+.nav-user {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* ---------- status badge ---------- */
 
 .badge {
   padding: 0.2rem 0.6rem;
@@ -136,19 +126,86 @@ main {
   font-weight: 600;
 }
 .badge-wait {
-  background: #e4e7eb;
-  color: #52606d;
+  color: var(--cream);
+  background: rgba(242, 235, 218, 0.2);
 }
 .badge-ok {
-  background: #d9f2e4;
-  color: #0e6b3a;
+  color: var(--brown);
+  background: var(--blue);
 }
 .badge-bad {
-  background: #fde2e2;
-  color: #a12626;
+  color: var(--error);
+  background: var(--error-bg);
 }
 
-/* ---------- search and buttons ---------- */
+/* ---------- page layout ---------- */
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+main.narrow {
+  max-width: 460px;
+}
+
+.message {
+  min-height: 1.5rem;
+  color: var(--muted);
+}
+
+.hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- buttons ---------- */
+
+button,
+.button {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  color: var(--brown);
+  background: var(--blue);
+  border: 1px solid var(--brown);
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover:not(:disabled),
+.button:hover {
+  background: var(--blue-dark);
+}
+button.secondary {
+  background: transparent;
+}
+button.secondary:hover:not(:disabled) {
+  background: rgba(59, 36, 24, 0.08);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+button.small {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+/* Buttons on the brown header */
+.site-header button.secondary {
+  color: var(--cream);
+  border-color: var(--cream);
+}
+.site-header button.secondary:hover:not(:disabled) {
+  background: rgba(242, 235, 218, 0.15);
+}
+
+/* ---------- search ---------- */
 
 .search {
   display: flex;
@@ -161,42 +218,10 @@ main {
   flex: 1 1 220px;
   padding: 0.6rem 0.8rem;
   font: inherit;
-  border: 1px solid #cbd2d9;
+  color: var(--brown);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
-  background: #ffffff;
-}
-
-button {
-  padding: 0.6rem 1rem;
-  font: inherit;
-  font-weight: 600;
-  color: #ffffff;
-  background: #2457c5;
-  border: 1px solid #2457c5;
-  border-radius: 8px;
-  cursor: pointer;
-}
-button:hover:not(:disabled) {
-  background: #1b44a0;
-}
-button.secondary {
-  color: #1f2933;
-  background: #ffffff;
-  border-color: #cbd2d9;
-}
-button.secondary:hover:not(:disabled) {
-  background: #f0f2f5;
-}
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-input:focus-visible,
-button:focus-visible,
-a:focus-visible {
-  outline: 3px solid #9db8f2;
-  outline-offset: 2px;
 }
 
 /* ---------- product grid ---------- */
@@ -211,9 +236,12 @@ a:focus-visible {
   display: flex;
   flex-direction: column;
   padding: 1rem;
-  background: #ffffff;
-  border: 1px solid #e4e7eb;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 10px;
+}
+.card:hover {
+  border-color: var(--brown);
 }
 
 .card h2 {
@@ -232,8 +260,8 @@ a:focus-visible {
 .description {
   flex: 1;
   margin: 0 0 0.75rem;
-  color: #52606d;
   font-size: 0.9rem;
+  color: var(--muted);
 }
 
 .price {
@@ -245,10 +273,11 @@ a:focus-visible {
 .stock {
   margin: 0.25rem 0 0;
   font-size: 0.85rem;
-  color: #0e6b3a;
+  color: var(--muted);
 }
 .stock-out {
-  color: #a12626;
+  font-weight: 600;
+  color: var(--error);
 }
 
 /* ---------- pagination ---------- */
@@ -261,11 +290,6 @@ a:focus-visible {
   margin-top: 1.5rem;
 }
 
-.pagination[hidden],
-button[hidden] {
-  display: none;
-}
-
 /* ---------- product page ---------- */
 
 .back-link {
@@ -275,8 +299,8 @@ button[hidden] {
 .detail {
   max-width: 600px;
   padding: 1.5rem;
-  background: #ffffff;
-  border: 1px solid #e4e7eb;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 10px;
 }
 
@@ -285,15 +309,86 @@ button[hidden] {
 }
 
 .detail-description {
-  color: #52606d;
+  color: var(--muted);
 }
 
 .price-large {
   font-size: 1.8rem;
 }
 
-.hint {
+.detail .hint {
   margin-bottom: 0;
+}
+
+/* ---------- login and signup forms ---------- */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field label {
+  margin-bottom: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field input {
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+  color: var(--brown);
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+}
+
+/* A field with a problem: red border and a light red background */
+.field input.input-error {
+  background: var(--error-bg);
+  border: 2px solid var(--error);
+}
+
+.field-error {
+  min-height: 1.2rem;
+  margin: 0.25rem 0 0;
   font-size: 0.85rem;
-  color: #7b8794;
+  font-weight: 600;
+  color: var(--error);
+}
+
+.form-error {
+  min-height: 1.25rem;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--error);
+}
+
+/* ---------- success message ---------- */
+
+.success {
+  margin-bottom: 1rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--blue);
+  border-radius: 10px;
+}
+
+.success h2 {
+  margin-top: 0;
+}
+.success h2:focus {
+  outline: none;
 }

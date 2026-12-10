@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' http://localhost:3000 https://ecommerce-api-1-z86a.onrender.com; form-action 'self'; base-uri 'self'"
+    />
+    <title>Sign up | E-Commerce Shop</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1><a class="home-link" href="index.html">E-Commerce Shop</a></h1>
+      <div class="header-right">
+        <nav id="site-nav" class="site-nav" aria-label="Account"></nav>
+        <span id="api-status" class="badge badge-wait">API: checking...</span>
+      </div>
+    </header>
+
+    <main class="narrow">
+      <h2 id="page-title">Create an account</h2>
+
+      <form id="signup-form" class="auth-form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            aria-describedby="email-error"
+          />
+          <p id="email-error" class="field-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            aria-describedby="password-hint password-error"
+          />
+          <p id="password-hint" class="hint">At least 8 characters.</p>
+          <p id="password-error" class="field-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="confirm">Repeat the password</label>
+          <input
+            id="confirm"
+            name="confirm"
+            type="password"
+            autocomplete="new-password"
+            aria-describedby="confirm-error"
+          />
+          <p id="confirm-error" class="field-error" role="alert"></p>
+        </div>
+
+        <p id="form-note" class="message" role="status"></p>
+        <p id="form-error" class="form-error" role="alert"></p>
+
+        <button type="submit">Sign up</button>
+      </form>
+
+      <section id="success" class="success" hidden>
+        <h2 id="success-title" tabindex="-1"></h2>
+        <p id="success-text"></p>
+        <a id="success-link" class="button" href="index.html">Continue</a>
+      </section>
+
+      <p id="switch-page">Already have an account? <a href="login.html">Log in</a></p>
+    </main>
+
+    <script type="module" src="js/nav.js"></script>
+    <script type="module" src="js/signup.js"></script>
+  </body>
+</html>

@@ -2,6 +2,7 @@ import { api } from './api.js';
 import { formatMoney } from './format.js';
 import { el, showMessage } from './ui.js';
 import { showApiStatus } from './status.js';
+import('./js/shop.js').catch(e => console.log(e.message))
 
 const PAGE_SIZE = 8; // products per page
 

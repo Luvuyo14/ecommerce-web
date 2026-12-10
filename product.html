@@ -3,13 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' http://localhost:3000 https://ecommerce-api-1-z86a.onrender.com; form-action 'self'; base-uri 'self'"
+    />
     <title>Product | E-Commerce Shop</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
     <header class="site-header">
       <h1><a class="home-link" href="index.html">E-Commerce Shop</a></h1>
-      <span id="api-status" class="badge badge-wait">API: checking...</span>
+      <div class="header-right">
+        <nav id="site-nav" class="site-nav" aria-label="Account"></nav>
+        <span id="api-status" class="badge badge-wait">API: checking...</span>
+      </div>
     </header>
 
     <main>
@@ -18,6 +25,7 @@
       <div id="product"></div>
     </main>
 
+    <script type="module" src="js/nav.js"></script>
     <script type="module" src="js/product.js"></script>
   </body>
 </html>
