@@ -8,13 +8,33 @@
   </head>
   <body>
     <header class="site-header">
-      <h1>E-Commerce Shop</h1>
+      <h1><a class="home-link" href="index.html">E-Commerce Shop</a></h1>
       <span id="api-status" class="badge badge-wait">API: checking...</span>
     </header>
 
     <main>
+      <form id="search-form" class="search" role="search">
+        <label for="search-input" class="visually-hidden">Search products</label>
+        <input
+          id="search-input"
+          type="search"
+          name="search"
+          placeholder="Search products..."
+          maxlength="100"
+          autocomplete="off"
+        />
+        <button type="submit">Search</button>
+        <button type="button" id="clear-search" class="secondary" hidden>Clear</button>
+      </form>
+
       <p id="message" class="message" role="status"></p>
       <div id="products" class="grid"></div>
+
+      <nav id="pagination" class="pagination" aria-label="Pages" hidden>
+        <button type="button" id="prev-page" class="secondary">Previous</button>
+        <span id="page-info"></span>
+        <button type="button" id="next-page" class="secondary">Next</button>
+      </nav>
     </main>
 
     <script type="module" src="js/shop.js"></script>

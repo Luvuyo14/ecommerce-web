@@ -69,9 +69,164 @@ main {
   border-radius: 10px;
 }
 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #1f2933;
+  background: #f5f7fa;
+  line-height: 1.5;
+}
+
+a {
+  color: #2457c5;
+}
+
+/* ---------- header ---------- */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: #ffffff;
+  border-bottom: 1px solid #e4e7eb;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.home-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.message {
+  min-height: 1.5rem;
+  color: #52606d;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- badge ---------- */
+
+.badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.badge-wait {
+  background: #e4e7eb;
+  color: #52606d;
+}
+.badge-ok {
+  background: #d9f2e4;
+  color: #0e6b3a;
+}
+.badge-bad {
+  background: #fde2e2;
+  color: #a12626;
+}
+
+/* ---------- search and buttons ---------- */
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.search input {
+  flex: 1 1 220px;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+  border: 1px solid #cbd2d9;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+button {
+  padding: 0.6rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: #2457c5;
+  border: 1px solid #2457c5;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  background: #1b44a0;
+}
+button.secondary {
+  color: #1f2933;
+  background: #ffffff;
+  border-color: #cbd2d9;
+}
+button.secondary:hover:not(:disabled) {
+  background: #f0f2f5;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #9db8f2;
+  outline-offset: 2px;
+}
+
+/* ---------- product grid ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  background: #ffffff;
+  border: 1px solid #e4e7eb;
+  border-radius: 10px;
+}
+
 .card h2 {
   margin: 0 0 0.25rem;
   font-size: 1.1rem;
+}
+
+.card-link {
+  color: inherit;
+  text-decoration: none;
+}
+.card-link:hover {
+  text-decoration: underline;
 }
 
 .description {
@@ -94,4 +249,51 @@ main {
 }
 .stock-out {
   color: #a12626;
+}
+
+/* ---------- pagination ---------- */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.pagination[hidden],
+button[hidden] {
+  display: none;
+}
+
+/* ---------- product page ---------- */
+
+.back-link {
+  font-size: 0.9rem;
+}
+
+.detail {
+  max-width: 600px;
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 1px solid #e4e7eb;
+  border-radius: 10px;
+}
+
+.detail h2 {
+  margin: 0 0 0.5rem;
+}
+
+.detail-description {
+  color: #52606d;
+}
+
+.price-large {
+  font-size: 1.8rem;
+}
+
+.hint {
+  margin-bottom: 0;
+  font-size: 0.85rem;
+  color: #7b8794;
 }
