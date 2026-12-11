@@ -2,7 +2,10 @@ import { api } from './api.js';
 import { formatMoney } from './format.js';
 import { el, showMessage } from './ui.js';
 import { showApiStatus } from './status.js';
-import('./js/shop.js').catch(e => console.log(e.message))
+import { isLoggedIn } from './session.js';
+import { addToCart } from './cart.js';
+import { loginUrl } from './page.js';
+import { setBusy } from './form.js';
 
 const PAGE_SIZE = 8; // products per page
 
@@ -41,6 +44,46 @@ function writeState(state, { replace = false } = {}) {
 
 // ---------- drawing ----------
 
+// The "Add to cart" button of one product card. "note" is the little message line under it.
+function addToCartButton(product, note) {
+  const button = el('button', null, 'Add to cart');
+  button.type = 'button';
+
+  if (product.stock <= 0) {
+    button.textContent = 'Out of stock';
+    button.disabled = true;
+    return button;
+  }
+
+  button.addEventListener('click', async () => {
+    // Not logged in: go to the login page, which brings the visitor back here afterwards.
+    if (!isLoggedIn()) {
+      window.location.href = loginUrl();
+      return;
+    }
+
+    note.textContent = '';
+    note.className = 'card-note';
+    setBusy(button, true, 'Adding...');
+
+    try {
+      await addToCart(product.id, 1);
+      note.textContent = 'Added to your cart.';
+    } catch (error) {
+      if (error.status === 401) {
+        window.location.href = loginUrl(); // the token expired
+        return;
+      }
+      note.textContent = error.message; // for example: "Only 8 in stock and you already have 8 in your cart."
+      note.className = 'card-note card-note-error';
+    } finally {
+      setBusy(button, false);
+    }
+  });
+
+  return button;
+}
+
 function productCard(product) {
   const card = el('article', 'card');
 
@@ -51,11 +94,16 @@ function productCard(product) {
 
   const inStock = product.stock > 0;
 
+  const note = el('p', 'card-note');
+  note.setAttribute('role', 'status');
+
   card.append(
     title,
     el('p', 'description', product.description),
     el('p', 'price', formatMoney(product.price_cents)),
-    el('p', inStock ? 'stock' : 'stock stock-out', inStock ? `${product.stock} in stock` : 'Out of stock')
+    el('p', inStock ? 'stock' : 'stock stock-out', inStock ? `${product.stock} in stock` : 'Out of stock'),
+    addToCartButton(product, note),
+    note
   );
 
   return card;
