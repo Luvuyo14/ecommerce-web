@@ -176,10 +176,14 @@ async function load(state) {
 // ---------- what the visitor can do ----------
 
 // Change the address bar, then load what it now says.
+// Change the address bar, then load what it now says.
 function go(state) {
   writeState(state);
   load(state);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Visitors who asked their computer for less motion get an instant jump instead of a slide
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
 }
 
 form.addEventListener('submit', (event) => {

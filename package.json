@@ -1,0 +1,10 @@
+{
+  "name": "ecommerce-web",
+  "version": "1.0.0",
+  "description": "A plain HTML, CSS and JavaScript shop that uses the E-Commerce API",
+  "private": true,
+  "scripts": {
+    "start": "npx http-server . -a localhost -p 5501 -c-1"
+  },
+  "license": "ISC"
+}
