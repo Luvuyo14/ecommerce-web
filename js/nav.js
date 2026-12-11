@@ -10,7 +10,7 @@ window.addEventListener('cart-changed', (event) => {
 });
 
 // Draws the account area of the header:
-// "Log in / Sign up" when logged out, or Cart, the email and a red "Log out" button when logged in.
+// "Log in / Sign up" when logged out, or Orders, Cart, the email and a red "Log out" button when logged in.
 export function renderNav() {
   const nav = document.getElementById('site-nav');
   if (!nav) return;
@@ -18,6 +18,9 @@ export function renderNav() {
   const user = getUser();
 
   if (user) {
+    const ordersLink = el('a', 'nav-link', 'Orders');
+    ordersLink.href = 'orders.html';
+
     const cartLink = el('a', 'nav-link cart-link', 'Cart');
     cartLink.href = 'cart.html';
     const counter = el('span', 'cart-count', String(getCachedCount()));
@@ -35,7 +38,7 @@ export function renderNav() {
       window.location.href = 'index.html';
     });
 
-    nav.replaceChildren(cartLink, who, logoutButton);
+    nav.replaceChildren(ordersLink, cartLink, who, logoutButton);
 
     // Fetch the real number. If the token turns out to be bad, draw the header again.
     refreshCartCount().then(() => {

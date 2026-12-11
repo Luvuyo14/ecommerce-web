@@ -37,7 +37,7 @@ export function forgetCartCount() {
 // ---------- talking to the cart doors of the API ----------
 
 // Every cart door needs the token (the "wristband").
-async function cartCall(path, options = {}) {
+export async function cartCall(path, options = {}) {
   const token = getToken();
   if (!token) throw new ApiError('Please log in first.', 401);
 

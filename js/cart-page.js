@@ -2,19 +2,26 @@ import { el } from './ui.js';
 import { formatMoney } from './format.js';
 import { getToken } from './session.js';
 import { getCart, setQuantity, removeFromCart, clearCart } from './cart.js';
+import { createOrder } from './orders.js';
 import { loginUrl } from './page.js';
 import { showApiStatus } from './status.js';
 
 const container = document.getElementById('cart');
 const messageBox = document.getElementById('message');
 
+// A list under the message, used when checkout names the items that are a problem.
+const problemList = el('ul', 'problem-list');
+messageBox.after(problemList);
+
 const MAX_QUANTITY = 99; // the same limit as the API
 
 let busy = false; // true while a change is being saved
+let leaving = false; // true once we are on our way to the order page
 
-function say(text, isError = false) {
+function say(text, isError = false, problems = []) {
   messageBox.textContent = text;
   messageBox.classList.toggle('message-error', isError);
+  problemList.replaceChildren(...problems.map((problem) => el('li', null, problem)));
 }
 
 // ---------- drawing ----------
@@ -108,11 +115,14 @@ function summary(cart) {
     );
   }
 
-  // Checkout and payment are built in the next step (F4).
+  // Checkout turns the cart into an order, then we go and look at the order.
   const checkoutButton = el('button', null, 'Checkout');
   checkoutButton.type = 'button';
-  checkoutButton.disabled = true;
-  checkoutButton.title = 'Checkout and payment come in the next step';
+  if (cart.has_unavailable_items) {
+    checkoutButton.disabled = true;
+    checkoutButton.title = 'Fix the items marked in red first';
+  }
+  checkoutButton.addEventListener('click', checkout);
 
   const clearButton = el('button', 'secondary', 'Clear cart');
   clearButton.type = 'button';
@@ -148,7 +158,7 @@ function summary(cart) {
     clearButton.focus();
   });
 
-  box.append(actions, confirmBox, el('p', 'hint', 'Checkout and payment come in the next step.'));
+  box.append(actions, confirmBox);
   return box;
 }
 
@@ -182,13 +192,44 @@ async function change(action) {
       return;
     }
 
-    say(error.message, true); // for example: "Only 8 in stock."
-
     // The item may have been removed in another tab or on another device: show the real cart.
     if (error.status === 404) await load();
+    say(error.message, true); // for example: "Only 8 in stock."
   } finally {
     busy = false;
     container.classList.remove('is-busy');
+  }
+}
+
+// Turns the cart into an order, then opens the order page.
+async function checkout() {
+  if (busy) return;
+  busy = true;
+  container.classList.add('is-busy');
+  say('');
+
+  try {
+    const order = await createOrder(); // the API checks stock, freezes prices and empties the cart
+    leaving = true; // stay "busy" while the browser moves on
+    window.location.href = `order.html?id=${encodeURIComponent(order.id)}`;
+  } catch (error) {
+    if (error.status === 401) {
+      renderLoggedOut();
+      say('Your session has ended. Please log in again.', true);
+      return;
+    }
+
+    // The API lists every item that cannot be bought right now.
+    // Nothing was changed, so we redraw the real cart and then show the list.
+    if (error.status === 409 || error.status === 400) await load();
+
+    const problems = Array.isArray(error.data?.problems) ? error.data.problems : [];
+    say(error.message, true, problems);
+  } finally {
+    if (!leaving) {
+      busy = false;
+      container.classList.remove('is-busy');
+    }
   }
 }
 
